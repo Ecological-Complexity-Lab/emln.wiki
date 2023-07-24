@@ -4,7 +4,16 @@ The EMLN package contains a collection of multilayer data sets. Because these da
 You can find more details in our paper [linktopaper](linktopaper) and the accompanying online guide: [https://ecological-complexity-lab.github.io/emln_package/index.html](https://ecological-complexity-lab.github.io/emln_package/index.html)
 
 # Overview
-We obtained network data from multiple sources, including Web of Life [1], Interaction Web Database, mangal [2] and publications. All the data can be used according to their license. We also took care to reference the data sources in the network objects. For data sets that were not originally collected to construct EMLNs we followed stringent criteria to determine the nature and extent of the EMLN, as follows. For temporal EMLNs, we considered as layers networks that were collected in the same place, and, to the extent possible, in even intervals and with the same methodology and effort (e.g., [3,4]). For spatial EMLNs we considered as layers networks that were collected using similar methodology across locations and as part of the same study or group of studies (e.g., [5,6]). For multiplex EMLNs, we considered network sets that have previously been analysed as multiplex networks (e.g., [7,8]). When available, we included node, layer and link attributes.
+We obtained network data from multiple sources, including Web of Life [1], Interaction Web Database, mangal [2] and publications. All the data can be used according to their license. We also took care to reference the data sources in the network objects. For instance try:
+
+```R
+library(emln)
+d20 <- load_emln(20)
+d20$references
+d20$description
+```
+
+For data sets that were not originally collected to construct EMLNs we followed stringent criteria to determine the nature and extent of the EMLN, as follows. For temporal EMLNs, we considered as layers networks that were collected in the same place, and, to the extent possible, in even intervals and with the same methodology and effort (e.g., [3,4]). For spatial EMLNs we considered as layers networks that were collected using similar methodology across locations and as part of the same study or group of studies (e.g., [5,6]). For multiplex EMLNs, we considered network sets that have previously been analysed as multiplex networks (e.g., [7,8]). When available, we included node, layer and link attributes.
 
 Prior to inclusion in the package, we validated each data set and standardised species names using the National Center for Biotechnology Information (NCBI) database via the R package taxize. We formatted each EMLN to a standard data structure that included the following data frames:
 
